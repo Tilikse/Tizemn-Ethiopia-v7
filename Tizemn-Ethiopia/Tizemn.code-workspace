@@ -1,0 +1,7 @@
+{
+  "folders": [
+    { "name": "BACKEND", "path": "backend" },
+    { "name": "FRONTEND", "path": "frontend" },
+    { "name": "PROJECT (README, git)", "path": "." }
+  ]
+}

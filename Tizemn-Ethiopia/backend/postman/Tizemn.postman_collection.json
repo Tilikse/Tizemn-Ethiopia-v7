@@ -1,0 +1,462 @@
+{
+ "info": {
+  "name": "Tizemn API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost:8000"
+  }
+ ],
+ "item": [
+  {
+   "name": "Register (then Verify with the code)",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/register",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\": \"Test\", \"email\": \"test@example.com\", \"password\": \"password123\"}"
+    }
+   }
+  },
+  {
+   "name": "Verify",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/verify",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"email\": \"test@example.com\", \"code\": \"123456\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "if (pm.response.code === 200) pm.collectionVariables.set(\"token\", pm.response.json().token);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Login",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/login",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\": \"Test\", \"email\": \"test@example.com\", \"password\": \"password123\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "if (pm.response.json().token) pm.collectionVariables.set(\"token\", pm.response.json().token);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Health",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/health"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Create products",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/products",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"name\": \"Test phone\",\n  \"price\": 5000,\n  \"category\": \"Electronics\",\n  \"location\": \"Gondar\",\n  \"contact\": \"0900000000\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"status 201\", () => pm.response.to.have.status(201));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "List products",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/products"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Create jobs",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/jobs",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"title\": \"Test job\",\n  \"company\": \"Test Co\",\n  \"location\": \"Gondar\",\n  \"category\": \"Technology\",\n  \"salary\": \"ETB 10k\",\n  \"type\": \"Full-time\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"status 201\", () => pm.response.to.have.status(201));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "List jobs",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/jobs"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Create pros",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/pros",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"name\": \"Test Person\",\n  \"skill\": \"Plumbing\",\n  \"location\": \"Gondar\",\n  \"years\": \"2 years\",\n  \"contact\": \"0900000000\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"status 201\", () => pm.response.to.have.status(201));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "List pros",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/pros"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Create topics",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/topics",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"title\": \"Test idea\",\n  \"tag\": \"EDUCATION\",\n  \"body\": \"Test body\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"status 201\", () => pm.response.to.have.status(201));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "List topics",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/topics"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Create reviews",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/reviews",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"productId\": 1,\n  \"rating\": 5,\n  \"comment\": \"Good\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"status 201\", () => pm.response.to.have.status(201));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "List reviews",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/reviews"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Create applications",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/applications",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"name\": \"Test\",\n  \"email\": \"test@example.com\",\n  \"phone\": \"0900000000\",\n  \"location\": \"Gondar\",\n  \"title\": \"Test job\",\n  \"company\": \"Test Co\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"status 201\", () => pm.response.to.have.status(201));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Create requests",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/requests",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"service\": \"Repair\", \"location\": \"Gondar\", \"contact\": \"0900000000\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test(\"status 201\", () => pm.response.to.have.status(201));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Inbox",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/inbox",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Report",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/report",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"id\": 1000}"
+    }
+   }
+  },
+  {
+   "name": "Moderation (admin)",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/moderation",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Forgot password",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/forgot",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"email\": \"test@example.com\"}"
+    }
+   }
+  },
+  {
+   "name": "Reset password",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/reset",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"email\": \"test@example.com\", \"code\": \"123456\", \"password\": \"newpassword123\"}"
+    }
+   }
+  }
+ ],
+ "auth": {
+  "type": "bearer",
+  "bearer": [
+   {
+    "key": "token",
+    "value": "{{token}}"
+   }
+  ]
+ }
+}

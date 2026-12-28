@@ -1,0 +1,4 @@
+{ "name": "tizemn", "version": "1.1.0", "private": true,
+  "scripts": { "start": "node --env-file=.env server.js" },
+  "engines": { "node": ">=20.6" },
+  "dependencies": { "pg": "^8.13.0" } }
